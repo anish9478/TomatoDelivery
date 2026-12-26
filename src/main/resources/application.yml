@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: tomato-delivery
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
+    username: ${DATABASE_USERNAME:tomato}
+    password: ${DATABASE_PASSWORD:tomato}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: tomato-dispatch
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+app:
+  eval:
+    enabled: ${EVAL_ENABLED:false}
+  payment:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET:whsec_aiopen_r2_test}
+  jwt:
+    secret: ${JWT_SECRET:replace-this-development-secret-with-at-least-32-bytes}
+springdoc:
+  swagger-ui:
+    path: /docs
